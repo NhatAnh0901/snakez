@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rắn săn mồi - By Nhat Anh</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111;color:#eee;font-family:system-ui,sans-serif;touch-action:none}
+  canvas{background:#1c1c1c;border:2px solid #444;border-radius:8px;max-width:95vw}
+  .bar{margin:10px;font-size:18px}
+  button{padding:8px 18px;font-size:16px;border:0;border-radius:6px;background:#4caf50;color:#fff;cursor:pointer}
+  #err{color:#e53935;font-size:14px;display:none}
+</style>
+</head>
+<body>
+<!-- © By: Nhat Anh -->
+<div class="bar">Điểm: <b id="s">0</b> | Cao nhất: <b id="h">0</b></div>
+<canvas id="c" width="400" height="400"></canvas>
+<div class="bar"><button onclick="start()">Chơi lại</button></div>
+<div class="bar" style="font-size:14px;color:#aaa">Dùng phím mũi tên / WASD hoặc vuốt trên màn hình</div>
+<div class="bar" style="font-size:14px;color:#888">© By: Nhat Anh</div>
+<div class="bar" id="err">⚠ Mã nguồn đã bị thay đổi — không khớp SHA-256 gốc.</div>
+
+<script>
+/* © By: Nhat Anh */
+(async function(_0x){
+  var _0y=_0x.join("").split("").reverse().join("");
+  var _0z=atob(_0y),_0a=new Uint8Array(_0z.length);
+  for(var _0i=0;_0i<_0z.length;_0i++)_0a[_0i]=_0z.charCodeAt(_0i);
+  var _0src=new TextDecoder("utf-8").decode(_0a);
+  var _0h="af25a06f3d165c0e2f1affb2cb4a3ac53b11368acb22a39c74c270cb5363024f";
+  var _0d=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(_0src));
+  var _0hex=Array.from(new Uint8Array(_0d)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+  if(_0hex!==_0h){document.getElementById('err').style.display='block';console.error('Tích hợp thất bại. Hash thực tế:',_0hex);return;}
+  (0,eval)(_0src);
+})(["=sTKoQnchR3cKsTK9pwOpETL6EzPw4TekxCMo4mc1RHIlNHbltTKwwSMtoTM","/AjP4RGKuJXd0lSK5RGKzJWYugGdh1kPpgHZoMnYh5Ca0FWToYWagAiC7k3c","tkFduVWasNmLdBzWzVGajV3bURWZn5WYoNmLl1TekxCez1CW05WZpx2Yu0FM","bNXZoNWdvRFZldmbhh2YuUWP4RGI0NnbvNGIgowe+0TZscCZuVGajV3b0dCK","yVmblR3cpxEduVmdFRGZh5yYKsTK9lFduVWasNmLdBzWzVGajV3b05SZ9k3c","7gFduVWasNmLdBzWzVGajV3b05SZ9g3c75TPlxyJ0JXY0NHajV3b0dCKyVmb","lR3cpxEduVmdFRGZh5yYKsTezxCezBCdlxmC7kSfKsTKoQHb1FmZlREduVmd","lJHcuUWKpcydvJnchdCKoRXaXNHdyFGdz5yaoYWagAiC7kCMsEDKuJXd0lyJ","kdSP9sGf8dCdodWayd3byJXYn0TPrhiZpBSZzxWZgAiC7kCMsETLo4mc1RXK","nE2J90za8x3J0ZWZsd3byJXYn0TPrhiZpBSZzxWZgAiC7kSMsADKuJXd0lyJ","zdSP9sGf8dib39GZ39mcyF2J90zaoYWagU2csVGIgowOpETLsADKuJXd0lyJ","3dSP9sGf8dCc1d3byJXYn0TPrhiZpBCIKsTKoU2chNkcld3bM9GdukXZr5SZ","9sGI0NnbvNGIgowe+0TZscib39GZ5V2angicl5WZ0NXaMRnblZXRkRWYK0Xf","55mO5xCeupDe71Dd4VmbpknLylGZt0TPhknb8xHeuIXak1SP9ECeuhiZptXK","55GL45GKuJXd0BibvlGdj5WdmpQfK0XK1AjMsADMywSZy92YztyJgoTbDub4","pBJxgESaTub4yBSY1hGVngCd4VGVsxWam5Ce7ciclRnblN2J942ZpxWQ0hXZ","05Ce7ciZpJXZz1ycuF2cggHcyMDIkx2bidSP052bm5Ce7ciZmZ2In0TZslHd","TxGbpZmL4tTKwADNsADM0wCMsADK0NWZSxGbpZmL4tzJpcjLsADLwwCMoEmY","nJ3J9UGb5R3UsxWam5Ce7liclZ3boYWagAiC7kSfpITLUxiMtQFLxsCVqknL","wxSMrQlK45CcoQ3YlJFbslmZug3OncTY2QWNhNyJ6cSY2ImY2YzIn8Ta9UGb","5R3UsxWam5Ce75TPpkGLwhCKoNWYFJ3bm5SZrFmbzBCIKsTK00CVsQTLUxiM","rQlK55CZv9mZsIzKUpCeuQ2bvZGK0NWZSxGbpZmL4tzJ1MTOzUTZjcSPlxWe","0NFbslmZugHIgowOpADM0wCMwQDLwwCMoQ3YlJFbslmZug3OnMWMjFzYxMyJ","9UGb5R3UsxWam5CegAiC7lCK3FmckBibvlGdj5WdmpQfKkCK3FmckBCIKsTK","oA3bw5SZrFmbzBSZzxWZ9lCKlNWYsB3OlJ3bjNXP05WZ052bDRHelRnLpcyc","ngCZJlnQ05WZtVGbFRXZn5CduVWb1N2bktzKrUmcvN2c7lSeuQ2bvZWP9knL","oZiJ45CZv9mZ90DeugGKmlGIgowOpgGK0ZWaoNnb15SZrFmbzBCIK0nbyVHd","lJ3OpgydhJHZgACIgoQf0NXZi1DduVGdu92Q0hXZ05SKng2JoQWS5JEduVWb","lxWR0V2ZuQnbl1Wdj9GZ9tXKlhCajRXYj1XK0NXZixyJ0NXZCV2ah52cngSb","lRXS0V2cuU2ZhJ3b0NFbhN2bstXeyR3OlJ3bjNXP0NXZitXK0NXZi5TZy92Y","zhiZpBCIgAiC7kicl1Wa0hCbhZnclRnbJJXYlx2Y7UWdyRXPyVmdvtXKpknL","o1TP55CcmYCeugWP9gnLw5TPwhSZt92cuU2ah52c8xnT94TeugGf85UP+gnL","oxHfwwTeugGf8BDP45CaoYWagAiC70XeuIXaktSeu0FMbV2ah52c6kHL45ic","pR2K45SXwsVZrFmbzpDe71DagQ3cu92Y7QHel5WPylGZgAiC7lCKwVGdzBib","vlGdj5WdmpQfpgydhJHZ7kCMxEDLwVGdzhCbhZnclRnbJRXZz1jcl1Wa0tTK","yVWbpRHKsFmdyVGdulkchVGbjtTKoU2YhxGc7ATP05WZ052bDRHelRnLpcyc","ngCZJlnQ05WZtVGbFRXZn5CduVWb1N2bktTZzxWYm1jclZ3b7ATPlJ3bjN3O","9BjO5xSM6g3e9QHel5WPylGZ70VfwEjO5xCO6g3es0HMxoTeskjO4tHL9BTM","6kHLwEjO4t3W9U2ah52c7lCK0JXY0NHIu9Wa0Nmb1ZmC9lSK55CZv9mZ90Te","uAnJmgnLk92bm1TP45Cc+0DcoUWbvNnLltWYuNHKlxWaodXf9liTqkCKt9GZ","uFmcugGdh1EKy92bsZmLoRXYNpTeskiTqkCKt9GZuFmcugGdh1EKy92bsZmL","oRXYNpDe71DZv9mZ79GZ7lCKlNWYsBHIu9Wa0Nmb1ZmC7Q3clJWP05WZ052b","DRHelRnLpcCangCZJlnQ05WZtVGbFRXZn5CduVWb1N2bkpQf7lSZog2Y0F2Y","9BDf8lyJ0NXZCV2ah52cngSblRXS0V2ZuU2ZhJ3b0NFbhN2bstSP0NXZitXe","yRnC7IXZ29GLyVWbpRHLw0DdzVmYsUmcvN2csQ2bvZGL0hXZuxicpRGLltWY","uNHI0VGbKsDMy0DVsAjM94ELpcCZycCK0hXZ052bDRXZn5yY9gHLpcyYngCZ","JlnQ05WZtVGbFRXZn5CduVWb1N2bk1zYgQ3cu92Y"]);
+</script>
+</body>
+</html>
